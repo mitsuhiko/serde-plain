@@ -4,7 +4,7 @@ use std::fmt;
 use std::error;
 
 /// Errors created from this crate.
-#[derive(Debug, Clone)]
+#[derive(Debug)]
 pub enum Error {
     /// An impossible / unsupported operation was attempted.
     ImpossibleSerialization(&'static str),
@@ -14,6 +14,8 @@ pub enum Error {
     Parse(&'static str, String),
     /// An arbitrary error message.
     Message(String),
+    /// [`std::fmt::Write`] failed.
+    WriteFailed(std::io::Error),
 }
 
 impl ser::Error for Error {
@@ -41,6 +43,7 @@ impl fmt::Display for Error {
             }
             Error::Parse(ref ty, ref msg) => write!(f, "cannot parse {}: {}", ty, msg),
             Error::Message(ref msg) => write!(f, "{}", msg.as_str()),
+            Error::WriteFailed(ref error) => write!(f, "{error}"),
         }
     }
 }
