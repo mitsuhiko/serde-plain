@@ -1,6 +1,12 @@
 use serde::ser;
 
+mod writer;
+
 use crate::error::Error;
+
+pub use writer::Error as WriterError;
+pub use writer::Serializer as WriterSerializer;
+pub use writer::{to_fmt_writer, to_io_writer};
 
 /// A simple serializer that can dump out strings.
 pub struct Serializer;
