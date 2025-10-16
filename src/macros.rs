@@ -106,14 +106,14 @@ macro_rules! derive_display_from_serialize {
     ($type:ident $(:: $type_extra:ident)* < $($lt:lifetime),+ >) => {
         impl<$($lt,)*> ::std::fmt::Display for $type$(:: $type_extra)*<$($lt,)*> {
             fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result {
-                write!(f, "{}", $crate::to_string(self).unwrap())
+                $crate::to_fmt_writer(f, self).map_err($crate::WriterError::unwrap_fmt_err)
             }
         }
     };
     ($type:ty) => {
         impl ::std::fmt::Display for $type {
             fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result {
-                write!(f, "{}", $crate::to_string(self).unwrap())
+                $crate::to_fmt_writer(f, self).map_err($crate::WriterError::unwrap_fmt_err)
             }
         }
     };
